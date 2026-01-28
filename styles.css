@@ -1,0 +1,856 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: #000000;
+    color: #ffffff;
+    line-height: 1.6;
+    font-weight: 400;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.app {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #000000;
+}
+
+/* CABECERA */
+.header {
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid #222222;
+    position: sticky;
+    top: 0;
+    background: #000000;
+    z-index: 10;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-symbol {
+    font-size: 1.5rem;
+}
+
+.app-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.month-display {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.month-display span {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.streak {
+    font-size: 0.9rem;
+    color: #888888;
+}
+
+.streak span {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* CONTENIDO PRINCIPAL */
+.main {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+/* PANTALLAS */
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.screen-content {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* TÍTULOS */
+h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    color: #888888;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.instruction {
+    color: #666666;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+/* OPCIONES DE ENFOQUE */
+.options {
+    margin: 2rem 0;
+}
+
+.option {
+    border: 1px solid #222222;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #111111;
+}
+
+.option:hover {
+    border-color: #333333;
+    background: #1a1a1a;
+}
+
+.option h2 {
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.option p {
+    color: #888888;
+    font-size: 0.9rem;
+}
+
+/* LISTA DE HÁBITOS */
+.habits-list {
+    margin: 2rem 0;
+}
+
+.habit {
+    border: 1px solid #222222;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    background: #111111;
+}
+
+.habit-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.habit-number {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #222222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.habit h2 {
+    margin: 0;
+}
+
+.habit p {
+    color: #888888;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* BOTONES DE DECLARACIÓN */
+.declare-btn {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #333333;
+    background: transparent;
+    color: #ffffff;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.declare-btn:hover:not(:disabled) {
+    background: #1a1a1a;
+    border-color: #444444;
+}
+
+.declare-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ESTADO DEL HÁBITO */
+.habit-status {
+    margin-top: 1rem;
+}
+
+.status {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    margin: 1rem auto 0;
+    background: #222222;
+    transition: all 0.3s ease;
+}
+
+.status.completed {
+    background: #ffffff;
+}
+
+/* ESTADO DEL DÍA */
+.day-status {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid #222222;
+    border-radius: 0.5rem;
+    background: #111111;
+}
+
+.day-status p {
+    margin-bottom: 0.5rem;
+    color: #888888;
+}
+
+.day-status span {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+#dayStatus.completed {
+    color: #ffffff;
+}
+
+/* INTERFAZ DE VOZ */
+.voice-interface {
+    margin: 2rem 0;
+}
+
+.recorder {
+    position: relative;
+    border: 1px solid #222222;
+    border-radius: 0.5rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: #111111;
+}
+
+.recorder-visual {
+    position: relative;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    margin: 0 auto 2rem;
+    background: #222222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #333333;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.recorder.recording .pulse {
+    animation: pulseRecording 1s infinite;
+}
+
+@keyframes pulseRecording {
+    0% { transform: scale(1); opacity: 1; background: #444444; }
+    100% { transform: scale(2); opacity: 0; background: #666666; }
+}
+
+.instructions {
+    margin: 1rem 0;
+}
+
+.phrases {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+}
+
+.phrase {
+    padding: 0.5rem 1rem;
+    border: 1px solid #333333;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    color: #888888;
+}
+
+/* CONTROLES DE VOZ */
+.controls {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.voice-btn {
+    flex: 1;
+    padding: 1rem;
+    border: 1px solid #333333;
+    background: transparent;
+    color: #ffffff;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.voice-btn:hover {
+    background: #1a1a1a;
+    border-color: #444444;
+}
+
+.voice-btn.secondary {
+    border-color: #444444;
+    color: #888888;
+}
+
+/* MENSAJE DE ESTADO */
+.status-message {
+    text-align: center;
+    padding: 1rem;
+    border: 1px solid #222222;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    color: #888888;
+    font-size: 0.9rem;
+}
+
+/* CALENDARIO */
+.calendar {
+    margin: 2rem 0;
+    border: 1px solid #222222;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: #111111;
+    border-bottom: 1px solid #222222;
+}
+
+.day {
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888888;
+    font-weight: 500;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: #000000;
+}
+
+.day-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #222222;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.day-cell.empty {
+    background: #0a0a0a;
+}
+
+.day-cell.today {
+    background: #1a1a1a;
+}
+
+.day-cell.completed {
+    background: #ffffff;
+    color: #000000;
+    font-weight: 600;
+}
+
+/* RESUMEN DEL MES */
+.month-summary {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border: 1px solid #222222;
+    border-radius: 0.5rem;
+    background: #111111;
+}
+
+.summary-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 1.5rem 0;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #888888;
+    margin-top: 0.5rem;
+}
+
+.summary-text {
+    text-align: center;
+    color: #888888;
+    font-size: 1rem;
+}
+
+/* NAVEGACIÓN */
+.navigation {
+    position: sticky;
+    bottom: 0;
+    background: #000000;
+    border-top: 1px solid #222222;
+    padding: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 1rem;
+    border: 1px solid #333333;
+    background: transparent;
+    color: #ffffff;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: #1a1a1a;
+    border-color: #444444;
+}
+
+/* MODALES */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #000000;
+    border: 1px solid #222222;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* HÁBITOS PERSONALES */
+.personal-habits {
+    margin: 1.5rem 0;
+}
+
+.personal-habit {
+    padding: 1rem;
+    border: 1px solid #222222;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    background: #111111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.personal-habit-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.habit-text {
+    flex: 1;
+    margin-right: 1rem;
+}
+
+.personal-declare-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #333333;
+    background: transparent;
+    color: #ffffff;
+    border-radius: 0.25rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 100px;
+}
+
+.personal-declare-btn:hover:not(:disabled) {
+    background: #1a1a1a;
+    border-color: #444444;
+}
+
+.personal-declare-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.personal-status {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    margin-left: 1rem;
+    background: #222222;
+    transition: all 0.3s ease;
+}
+
+.personal-status.completed {
+    background: #ffffff;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+#newHabitInput {
+    padding: 1rem;
+    border: 1px solid #333333;
+    background: transparent;
+    color: #ffffff;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+
+#newHabitInput::placeholder {
+    color: #666666;
+}
+
+.modal-actions button {
+    padding: 1rem;
+    border: 1px solid #333333;
+    background: transparent;
+    color: #ffffff;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-actions button:hover {
+    background: #1a1a1a;
+    border-color: #444444;
+}
+
+.modal-actions button.secondary {
+    border-color: #444444;
+    color: #888888;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .header {
+        padding: 1rem;
+    }
+    
+    .main {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    .habit {
+        padding: 1rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+    }
+    
+    .navigation {
+        padding: 0.75rem;
+    }
+    
+    .phrases {
+        gap: 0.5rem;
+    }
+    
+    .phrase {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+/* ANIMACIONES */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.3s ease;
+}
+
+/* UTILIDADES */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+/* ESTILOS PARA MODAL DE NOTIFICACIÓN */
+.notification-modal {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 15px 20px;
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    min-width: 300px;
+    max-width: 90%;
+    text-align: center;
+}
+
+.notification-modal.active {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.notification-content {
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+/* ESTILOS PARA ESTADO DE VOZ PERSONAL */
+#personalVoiceStatus.success {
+    color: #58CC02 !important;
+}
+
+#personalVoiceStatus.error {
+    color: #FF6B6B !important;
+}
+
+/* MEJORAS PARA BOTONES DE DECLARACIÓN PERSONAL */
+.personal-declare-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #333333;
+    background: transparent;
+    color: #ffffff;
+    border-radius: 0.25rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.personal-declare-btn:hover:not(:disabled) {
+    background: #1a1a1a;
+    border-color: #444444;
+    transform: translateY(-1px);
+}
+
+.personal-declare-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #222 !important;
+}
+
+.personal-declare-btn.declared {
+    background: #58CC02 !important;
+    border-color: #58CC02 !important;
+    color: #000 !important;
+}
+
+/* ANIMACIÓN PARA BOTÓN DE GRABACIÓN */
+@keyframes recordingGlow {
+    0% { box-shadow: 0 0 5px rgba(255, 107, 107, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.8); }
+    100% { box-shadow: 0 0 5px rgba(255, 107, 107, 0.5); }
+}
+
+.recorder.recording {
+    animation: recordingGlow 2s infinite;
+    border-color: #FF6B6B !important;
+}
+
+/* MEJORAS PARA MODAL DE VOZ PERSONAL */
+#personalVoiceModal .modal-content {
+    max-width: 400px;
+}
+
+#personalVoiceModal .recorder {
+    padding: 2rem 1.5rem;
+}
+
+#personalVoiceModal .instructions p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+#personalVoiceModal #personalHabitTitle {
+    color: #ffffff;
+    font-weight: 600;
+}
+/* ESTILOS PARA TOAST */
+#toastNotification {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    z-index: 2000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 90%;
+}
+
+/* ESTILOS PARA BOTÓN DECLARADO */
+.personal-declare-btn.declared,
+.declare-btn.declared {
+    background: #58CC02 !important;
+    border-color: #58CC02 !important;
+    color: #000 !important;
+}
+
+/* ESTILOS PARA BOTÓN DE INSTALACIÓN */
+.install-btn {
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    padding: 12px 20px;
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: inherit;
+    font-size: 14px;
+    animation: pulse 2s infinite;
+}
+
+.install-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 4px 12px rgba(255,255,255,0.3); }
+    50% { box-shadow: 0 4px 20px rgba(255,255,255,0.6); }
+    100% { box-shadow: 0 4px 12px rgba(255,255,255,0.3); }
+}
+
+/* MENSAJE CUANDO NO HAY HÁBITOS PERSONALES */
+.empty-message {
+    text-align: center;
+    padding: 2rem;
+    color: #888;
+    font-style: italic;
+}

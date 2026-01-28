@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Retos Semanales</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Sin fuentes externas, sin íconos -->
+</head>
+<body>
+    <div class="app">
+        <!-- CABECERA -->
+        <header class="header">
+            <div class="header-content">
+                <div class="month-display">
+                    <span id="currentMonth">Enero</span>
+                    <div class="streak">
+                        <span id="daysCompleted">0</span> días
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main">
+            <!-- PANTALLA 1: ELECCIÓN DEL ENFOQUE -->
+            <section class="screen active" id="focusScreen">
+                <div class="screen-content">
+                    <h1>¿Qué quieres cultivar?</h1>
+                    <p class="subtitle">Elige una sola área para este mes</p>
+                    
+                    <div class="options">
+                        <div class="option" data-focus="claridad">
+                            <h2>Claridad mental</h2>
+                            <p>Pensamientos nítidos, decisiones claras</p>
+                        </div>
+                        
+                        <div class="option" data-focus="critico">
+                            <h2>Pensamiento crítico</h2>
+                            <p>Análisis profundo, discernimiento</p>
+                        </div>
+                        
+                        <div class="option" data-focus="propio">
+                            <h2>Pensamiento propio</h2>
+                            <p>Autenticidad, voz interior</p>
+                        </div>
+                    </div>
+                    
+                    <p class="instruction">La profundidad está en el enfoque único</p>
+                </div>
+            </section>
+
+            <!-- PANTALLA 2: TUS 3 HÁBITOS -->
+            <section class="screen" id="habitsScreen">
+                <div class="screen-content">
+                    <h1>Tus hábitos este mes</h1>
+                    <p class="subtitle">Tres acciones, todos los días</p>
+                    
+                    <div class="habits-list">
+                        <div class="habit" id="habit1">
+                            <div class="habit-header">
+                                <span class="habit-number">1</span>
+                                <h2 id="habit1Title">Observación consciente</h2>
+                            </div>
+                            <p id="habit1Desc">Un momento de atención plena</p>
+                            <div class="habit-status">
+                                <button class="declare-btn" data-habit="1">
+                                    Declarar cumplimiento
+                                </button>
+                                <div class="status" id="status1"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="habit" id="habit2">
+                            <div class="habit-header">
+                                <span class="habit-number">2</span>
+                                <h2 id="habit2Title">Pregunta esencial</h2>
+                            </div>
+                            <p id="habit2Desc">Una pregunta que ilumine</p>
+                            <div class="habit-status">
+                                <button class="declare-btn" data-habit="2">
+                                    Declarar cumplimiento
+                                </button>
+                                <div class="status" id="status2"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="habit" id="habit3">
+                            <div class="habit-header">
+                                <span class="habit-number">3</span>
+                                <h2 id="habit3Title">Acción mental clara</h2>
+                            </div>
+                            <p id="habit3Desc">Una decisión consciente</p>
+                            <div class="habit-status">
+                                <button class="declare-btn" data-habit="3">
+                                    Declarar cumplimiento
+                                </button>
+                                <div class="status" id="status3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="day-status">
+                        <p>Día actual: <span id="dayStatus">No completado</span></p>
+                        <p id="completedCount">Completados hoy: 0/3</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANTALLA 3: REGISTRO POR VOZ -->
+            <section class="screen" id="voiceScreen">
+                <div class="screen-content">
+                    <h1>Declarar cumplimiento</h1>
+                    <p class="subtitle">La palabra hace real la acción</p>
+                    
+                    <div class="voice-interface">
+                        <div class="recorder">
+                            <div class="recorder-visual" id="recorderVisual">
+                                <div class="pulse"></div>
+                            </div>
+                            
+                            <div class="instructions">
+                                <p>Di una de estas frases:</p>
+                                <div class="phrases">
+                                    <span class="phrase">"Lo logré"</span>
+                                    <span class="phrase">"Hecho"</span>
+                                    <span class="phrase">"Cumplido"</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="controls">
+                            <button id="startVoice" class="voice-btn">
+                                Hablar ahora
+                            </button>
+                            <button id="cancelVoice" class="voice-btn secondary">
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="status-message" id="voiceStatus">
+                        Presiona el botón y habla para declarar
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANTALLA 4: CALENDARIO DEL MES -->
+            <section class="screen" id="calendarScreen">
+                <div class="screen-content">
+                    <h1>Presencia mensual</h1>
+                    <p class="subtitle">Enero 2026</p>
+                    
+                    <div class="calendar">
+                        <div class="week">
+                            <div class="day">Dom</div>
+                            <div class="day">Lun</div>
+                            <div class="day">Mar</div>
+                            <div class="day">Mié</div>
+                            <div class="day">Jue</div>
+                            <div class="day">Vie</div>
+                            <div class="day">Sáb</div>
+                        </div>
+                        
+                        <div class="days" id="calendarDays">
+                            <!-- Días generados dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="month-summary">
+                        <h2>Resumen del mes</h2>
+                        <div class="summary-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="daysPresent">0</span>
+                                <span class="stat-label">días presente</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="daysAbsent">0</span>
+                                <span class="stat-label">días ausente</span>
+                            </div>
+                        </div>
+                        <p class="summary-text" id="summaryText">
+                            Este mes estuviste presente 0 días.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- NAVEGACIÓN INFERIOR -->
+        <nav class="navigation">
+            <button class="nav-btn" data-screen="habits">
+                Hábitos
+            </button>
+            <button class="nav-btn" data-screen="calendar">
+                Mes
+            </button>
+            <button class="nav-btn" data-screen="personal">
+                Personales
+            </button>
+        </nav>
+    </div>
+
+    <!-- MODAL HÁBITOS PERSONALES -->
+    <div class="modal" id="personalModal">
+        <div class="modal-content">
+            <h2>Tus hábitos personales</h2>
+            <p class="subtitle">No afectan el sistema principal</p>
+            
+            <div class="personal-habits" id="personalHabitsList">
+                <!-- Hábitos personales -->
+            </div>
+            
+            <div class="modal-actions">
+                <input type="text" id="newHabitInput" placeholder="Nuevo hábito personal">
+                <button id="addPersonalHabit">Agregar</button>
+                <button id="closePersonalModal" class="secondary">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="habits.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
